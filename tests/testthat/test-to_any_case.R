@@ -941,6 +941,8 @@ test_that("case none", {
 test_that("special_input", {
   expect_identical(to_any_case(NA_character_), NA_character_)
   expect_equal(to_any_case(character(0)), character(0))
+  expect_identical(to_any_case(NULL), character())
+  expect_identical(to_snake_case(NULL), character())
 })
 
 test_that("special_input_2", {
@@ -965,7 +967,6 @@ test_that("special_input_2", {
   expect_error(to_any_case(1L)    , "argument is not a character vector", fixed = TRUE)
   expect_equal(to_any_case(c("a", 1L))    , c("a", "1"))
   
-  expect_error(to_any_case(NULL)    , "argument is not a character vector", fixed = TRUE)
   expect_error(to_any_case(NaN)    , "argument is not a character vector", fixed = TRUE)
   expect_error(to_any_case(Inf)    , "argument is not a character vector", fixed = TRUE)
   })

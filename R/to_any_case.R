@@ -188,7 +188,8 @@ to_any_case <- function(string,
   case <- match.arg(case)
   numerals <- match.arg(numerals)
 ### ____________________________________________________________________________
-### Set encoding to utf8
+### Normalize empty input and set encoding to utf8
+  if (is.null(string)) {string <- character()}
   string <- enc2utf8(string)
 ### ____________________________________________________________________________
 ### Argument checking (check input length -> necessary for NULL and atomic(0))
